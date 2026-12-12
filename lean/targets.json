@@ -32,8 +32,8 @@
         "locator": "Section 4, Unit Fractions, printed pp. 32–33. The gap question is in the last paragraph on p. 33. The family of decompositions is defined at the top of p. 32.",
         "path": "README.md",
         "prior_credit": "Erdős and Graham posed the question and exhibited a decomposition with maximum gap three. Their text credits Theisinger, Kürschák and Erdős for the consecutive-denominator case. Pr_Huang gives a formal finite exclusion bound.\n埃尔德什与格雷厄姆提出此问，并给出最大间隔为三的分解。原书将连续分母的结果归于 Theisinger、Kürschák 与 Erdős。Pr_Huang 给出了有限范围的形式化排除结果。",
-        "revision": "dc5c41e1c2cf64e2e4b63b03af0026bb1165a180",
-        "sha256": "af7caf68d92d9ae2f52eb8ae9ba393a3eeab3ec7b7d87e8e651c59e64427a35e"
+        "revision": "1f496adebfaa1c80ad43a9673e33a47eff3c2bcb",
+        "sha256": "64c4d3c51211aa6981326025a72522eeb6b888a681785123b2c7cb35639af0fb"
       },
       "state": "preparing",
       "target_digest": "71ad1cd90e2e2cf806db0c35868fbf51f27ed68a1f0eea45c6dc9b1657d7707c"
