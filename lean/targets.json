@@ -24,6 +24,30 @@
           "value": "此问考察一的埃及分数分解中相邻分母的最佳间隔下界。肯定答案须覆盖任意项数。给出一组所有相邻间隔均不超过二的有限分解即可否定。"
         }
       },
+      "review": {
+        "boundary_cases": "A singleton has no adjacent pair, and the numbered question starts at two terms. At two terms, the largest possible reciprocal sum under the denominator hypotheses is one half plus one third, which is five sixths. Strict increase makes each adjacent Lean natural subtraction agree with the ordinary positive difference.",
+        "correspondence": {
+          "conclusion": "The conclusion gives one adjacent pair whose larger denominator exceeds the smaller by at least three. For a nonempty finite list of gaps, that witness exists exactly when the maximum gap is at least three.",
+          "correspondence": "Set k equal to m plus two and send the source’s one-based denominator at position j to Lean’s zero-based position j minus one. This identification preserves every denominator, reciprocal, and adjacent gap. Every source length of at least two has a unique such m.",
+          "definitions": "For each natural number m, the function from Fin (m + 2) to the natural numbers lists the denominators of a decomposition of length m + 2. A member of Fin (m + 1) indexes a pair of neighboring positions via castSucc and succ.",
+          "hypotheses": "StrictMono imposes strict increase, so a first denominator greater than one forces each denominator to exceed one. The sum over Finset.univ counts each reciprocal once in the real numbers and requires the exact total one.",
+          "reviewer": "site-review-Pbx_UhPDiuJxpBtCw5gYOzOyRCdUtJRycX_q016g8qE",
+          "scope": "The bound is asked for all eligible finite decompositions, with no upper bound on length or denominators. The frequency of equality and the conditional finiteness statement on pages 33–34 are distinct questions in the monograph.",
+          "source_statement": "In Section 4 of their 1980 monograph, Erdős and Graham define the family of strictly increasing positive denominator decompositions of one on printed page 32. On printed page 33 they ask whether the maximum of the consecutive denominator differences is at least three. Bloom’s Erdős Problems entry 287 gives the explicit version with at least two denominators, all greater than one."
+        },
+        "dependencies": "The frozen proposition imports Mathlib and uses finite indexing, strict monotonicity, finite real sums, and natural number subtraction. Its meaning requires no proof of the lower bound. The fixed FormalConjectures declaration uses a maximum of the same differences, and the cited finite exclusion addresses a bounded part of the question.",
+        "domains": "The denominators are natural numbers in Lean because the source requires positive integers. The reciprocal sum is an exact equality in the real numbers, and the cast of a finite rational reciprocal sum to the reals preserves and reflects equality to one.",
+        "evidence": {
+          "audit_sha256": "019339a5ea4ea96aaee15a5c5b2577fcc4076f27e773039fcbb85f29d6fa4fbb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "18ff20c1d3812eef327f97390c3cd56a2e4a6ddbf74996530673b37b3cf5439c"
+        },
+        "nonvacuity": "The denominators two, three, and six give an admissible three-term decomposition. The reciprocals sum to one and the adjacent differences are one and three.",
+        "preparer": "site-publication-1f496adebfaa1c80ad43a9673e33a47eff3c2bcb",
+        "reviewer": "site-review-Pbx_UhPDiuJxpBtCw5gYOzOyRCdUtJRycX_q016g8qE",
+        "source_sha256": "64c4d3c51211aa6981326025a72522eeb6b888a681785123b2c7cb35639af0fb",
+        "target_digest": "71ad1cd90e2e2cf806db0c35868fbf51f27ed68a1f0eea45c6dc9b1657d7707c"
+      },
       "source": {
         "authors": [
           "Paul Erdős",
@@ -35,7 +59,7 @@
         "revision": "1f496adebfaa1c80ad43a9673e33a47eff3c2bcb",
         "sha256": "64c4d3c51211aa6981326025a72522eeb6b888a681785123b2c7cb35639af0fb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "71ad1cd90e2e2cf806db0c35868fbf51f27ed68a1f0eea45c6dc9b1657d7707c"
     }
   }
