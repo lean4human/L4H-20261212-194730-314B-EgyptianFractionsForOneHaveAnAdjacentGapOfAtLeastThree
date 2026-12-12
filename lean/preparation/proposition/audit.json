@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The case m equal to zero allows two denominators and one candidate adjacent pair. Distinct denominators at least two make the sum of two reciprocals at most five sixths.",
+      "clause": "length",
+      "conclusion": "A list of length m plus two has exactly m plus one adjacent positional pairs available to witness the asserted bound.",
+      "definitions": "The domain Fin (m + 2) contains exactly m plus two indices, so its length ranges through all integers of at least two.",
+      "dependencies": "The definition of Fin identifies its elements with the natural indices smaller than its size, and adding two gives precisely the permitted lengths.",
+      "hypotheses": "A length k of at least two determines the natural parameter m as k minus two, and the three subsequent hypotheses select admissible denominator lists at that length.",
+      "nonvacuity": "The case m equal to one includes the denominators two, three, and six, which satisfy the ordering, lower bound, and reciprocal sum conditions.",
+      "quantifiers": "The universal quantifiers range over every natural number m and every list represented by a function on Fin (m + 2).",
+      "scope_and_credit": "Bloom’s numbered formulation explicitly starts at two terms. The maximum of adjacent differences in the Erdős and Graham question concerns decompositions with at least one adjacent pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length two there is exactly one comparison, and equality of those two denominators fails strict monotonicity.",
+      "clause": "order",
+      "conclusion": "Each adjacent pair is ordered from the smaller denominator to the larger, so its difference is a positive integer.",
+      "definitions": "The usual order on Fin agrees with the order of the zero-based natural indices, and the denominators carry the usual natural number order.",
+      "dependencies": "A function on a finite linear order is strictly monotone exactly when the corresponding finite list is strictly increasing.",
+      "hypotheses": "StrictMono implements the strict chain of inequalities on printed page 32 and therefore also excludes repeated denominators.",
+      "nonvacuity": "The denominators two, three, and six strictly increase and have reciprocal sum one.",
+      "quantifiers": "For every pair of indices i and j with i smaller than j, strict monotonicity requires the denominator at i to be smaller than the denominator at j.",
+      "scope_and_credit": "The bound on printed page 33 refers to the unprimed family of strictly ordered denominators defined on printed page 32. The primed family in the book allows repeats and is a separate family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A first denominator of one would contribute one before any other positive reciprocal is added, so no decomposition of the required length in the positive source family could contain it.",
+      "clause": "denominators",
+      "conclusion": "All the denominators in the reciprocal sum are at least two, including both denominators in any adjacent gap witness.",
+      "definitions": "Natural numbers represent the positive integer denominators after the strict lower bound on the first value is imposed.",
+      "dependencies": "The first index exists because the domain has size m plus two. Transitivity of the natural number order transfers the lower bound from that index to every later index.",
+      "hypotheses": "Zero is the least index, so strict monotonicity gives n j greater than n at zero for every later index. The inequality at zero therefore implies the same lower bound throughout, and the bound throughout includes the first value.",
+      "nonvacuity": "The decomposition using two, three, and six has every denominator greater than one and smallest denominator exactly two.",
+      "quantifiers": "For every admissible function n and every index j, the denominator n j exceeds one.",
+      "scope_and_credit": "The 1980 book uses positive strictly increasing denominators with reciprocal sum one. Bloom’s numbered formulation makes the resulting stricter lower bound explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A list with first denominator one and any additional positive denominator has sum greater than one. The two denominators two and three satisfy the order and lower bound but give only five sixths.",
+      "clause": "sum",
+      "conclusion": "The adjacent gap bound is asserted for lists whose unit fractions add up exactly to one.",
+      "definitions": "Finset.univ consists of all indices in Fin (m + 2), and the term at an index is one divided by the real cast of its denominator.",
+      "dependencies": "The embedding of the rationals into the reals preserves finite sums and division by a nonzero denominator and is injective.",
+      "hypotheses": "The positive denominator bounds give well-defined nonzero divisors, and the equality imposes the source’s exact sum of one.",
+      "nonvacuity": "For the denominators two, three, and six, the three reciprocals give three sixths plus two sixths plus one sixth, which equals one.",
+      "quantifiers": "The equality sums the reciprocal at every index of the finite denominator list, including its first and last entries.",
+      "scope_and_credit": "The reciprocal sum is the defining equation on printed page 32. Erdős and Graham use the same equation in their example on printed page 33.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last allowed i selects the last two denominators and there is no wraparound. A difference of exactly three satisfies the inclusive inequality.",
+      "clause": "gap",
+      "conclusion": "A maximum of finitely many gaps is at least three exactly when some gap is at least three. The negation is witnessed by an admissible finite list with every gap at most two.",
+      "definitions": "The index i.castSucc has value i and i.succ has value i plus one in Fin (m + 2). They enumerate exactly the adjacent pairs from the first pair through the last pair.",
+      "dependencies": "The equivalence to the maximum uses finiteness and a nonempty index set of adjacent pairs. The fixed FormalConjectures declaration erdos_287 uses the finite supremum over these same pairs.",
+      "hypotheses": "Strict monotonicity makes the second denominator in each pair larger than the first, so natural subtraction gives the same integer difference as in the source.",
+      "nonvacuity": "The pair with denominators three and six witnesses the bound for the admissible list with denominators two, three, and six.",
+      "quantifiers": "For each admissible list there must exist an index i in Fin (m + 1) whose adjacent denominator difference is at least three.",
+      "scope_and_credit": "The lower bound of three is the Erdős and Graham question on printed page 33. The authors give the example attaining three, and the cited result from Pr_Huang only excludes counterexamples with largest denominator at most U2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "18ff20c1d3812eef327f97390c3cd56a2e4a6ddbf74996530673b37b3cf5439c",
+  "repository": "lean4human/L4H-20261212-194730-314B-EgyptianFractionsForOneHaveAnAdjacentGapOfAtLeastThree",
+  "reviewer_operation": "site-review-Pbx_UhPDiuJxpBtCw5gYOzOyRCdUtJRycX_q016g8qE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Erdős and Graham define the family on printed page 32 of Old and New Problems and Results in Combinatorial Number Theory and ask on printed page 33, “Is it true that max (xₖ₊₁ − xₖ) ≥ 3?” Bloom’s Erdős Problems entry 287 explicitly quantifies over integer lengths of at least two and strictly increasing integer denominators greater than one whose reciprocals sum to one. In the original family at such a length, positivity and the reciprocal sum exclude a denominator of one because any further positive reciprocal would push the total above one. The frozen proposition quantifies over exactly these ordered families by setting the length to m plus two, and over exactly their adjacent pairs through the two embeddings of Fin (m + 1). For every such family, the maximum gap is at least three exactly when some adjacent difference is at least three. Thus a proof answers the question affirmatively, and a disproof gives a finite admissible family all of whose adjacent gaps are at most two. The example with denominators two, three, and six verifies attainability of three. The book’s separate question about how often equality occurs and the cited bounded exclusion of counterexamples impose no additional condition on entry 287.",
+  "source_digest": "64c4d3c51211aa6981326025a72522eeb6b888a681785123b2c7cb35639af0fb",
+  "target_id": "proposition"
+}
