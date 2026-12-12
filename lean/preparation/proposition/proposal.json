@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$k$ is an integer with $k\\ge 2$.",
+      "id": "length",
+      "lean_fragment": "∀ (m : ℕ) (n : Fin (m + 2) → ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write one as a sum of distinct unit fractions with the denominators in increasing order.",
+      "id": "order",
+      "lean_fragment": "StrictMono n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The denominators are integers with $1<n_1<\\cdots<n_k$.",
+      "id": "denominators",
+      "lean_fragment": "StrictMono n →\n  1 < n 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$1=\\sum_{i=1}^{k}\\frac{1}{n_i}.$$",
+      "id": "sum",
+      "lean_fragment": "Finset.sum Finset.univ (fun i => (1 : ℝ) / (n i : ℝ)) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must there be an index $1\\le i<k$ with $n_{i+1}-n_i\\ge 3$?",
+      "id": "gap",
+      "lean_fragment": "∃ i : Fin (m + 1), 3 ≤ n i.succ - n i.castSucc",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1f496adebfaa1c80ad43a9673e33a47eff3c2bcb",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement treats every finite decomposition of the specified kind. A proof would establish the bound for all lengths, and a disproof would give a finite decomposition whose adjacent gaps are all at most two.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the question and gave the example attaining a largest gap of three. They cite Theisinger, Kürschák, and Erdős for the earlier consecutive-denominator result. Pr_Huang contributed a finite exclusion of counterexamples.",
+      "motivation": "The question asks how tightly the denominators can cluster when distinct unit fractions add to one. The decomposition with denominators two, three, and six shows that three would be the sharp universal lower bound on the largest adjacent gap.",
+      "statement": "Write one as a sum of distinct unit fractions with the denominators in increasing order.\n\n$$1=\\sum_{i=1}^{k}\\frac{1}{n_i}.$$\n\nMust there be an index $1\\le i<k$ with $n_{i+1}-n_i\\ge 3$?",
+      "title": "Erdős and Graham’s question on adjacent denominator gaps in Egyptian fractions for one"
+    },
+    "zh": {
+      "contribution": "形式化覆盖所有满足题设的有限分解。证明须对任意项数成立，否证只需给出一组相邻间隔全都不超过二的有限分解。",
+      "credit": "保罗·埃尔德什与罗纳德·格雷厄姆提出此问，并给出最大相邻间隔恰为三的例子。原书引用了 Theisinger、Kürschák 与 Erdős 关于连续分母的早期结果。Pr_Huang 给出了有限范围的反例排除结果。",
+      "motivation": "此问考察互不相同的单位分数相加等于一时，分母在递增排列中能有多密集。分母为二、三、六的分解表明，若所问下界成立，三就是最大相邻间隔的最佳统一下界。",
+      "statement": "将一写成互不相同的单位分数之和，并将分母按递增顺序排列。\n\n$$1=\\sum_{i=1}^{k}\\frac{1}{n_i}.$$\n\n是否总有一个下标 $1\\le i<k$ 使得 $n_{i+1}-n_i\\ge 3$？",
+      "title": "埃尔德什与格雷厄姆关于一的埃及分数分解中相邻分母间隔的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-194730-314B-EgyptianFractionsForOneHaveAnAdjacentGapOfAtLeastThree",
+  "review_scope": {
+    "boundary_cases": "A singleton has no adjacent pair, and the numbered question starts at two terms. At two terms, the largest possible reciprocal sum under the denominator hypotheses is one half plus one third, which is five sixths. Strict increase makes each adjacent Lean natural subtraction agree with the ordinary positive difference.",
+    "correspondence": {
+      "conclusion": "The conclusion gives one adjacent pair whose larger denominator exceeds the smaller by at least three. For a nonempty finite list of gaps, that witness exists exactly when the maximum gap is at least three.",
+      "correspondence": "Set k equal to m plus two and send the source’s one-based denominator at position j to Lean’s zero-based position j minus one. This identification preserves every denominator, reciprocal, and adjacent gap. Every source length of at least two has a unique such m.",
+      "definitions": "For each natural number m, the function from Fin (m + 2) to the natural numbers lists the denominators of a decomposition of length m + 2. A member of Fin (m + 1) indexes a pair of neighboring positions via castSucc and succ.",
+      "hypotheses": "StrictMono imposes strict increase, so a first denominator greater than one forces each denominator to exceed one. The sum over Finset.univ counts each reciprocal once in the real numbers and requires the exact total one.",
+      "reviewer": "site-review-Pbx_UhPDiuJxpBtCw5gYOzOyRCdUtJRycX_q016g8qE",
+      "scope": "The bound is asked for all eligible finite decompositions, with no upper bound on length or denominators. The frequency of equality and the conditional finiteness statement on pages 33–34 are distinct questions in the monograph.",
+      "source_statement": "In Section 4 of their 1980 monograph, Erdős and Graham define the family of strictly increasing positive denominator decompositions of one on printed page 32. On printed page 33 they ask whether the maximum of the consecutive denominator differences is at least three. Bloom’s Erdős Problems entry 287 gives the explicit version with at least two denominators, all greater than one."
+    },
+    "dependencies": "The frozen proposition imports Mathlib and uses finite indexing, strict monotonicity, finite real sums, and natural number subtraction. Its meaning requires no proof of the lower bound. The fixed FormalConjectures declaration uses a maximum of the same differences, and the cited finite exclusion addresses a bounded part of the question.",
+    "domains": "The denominators are natural numbers in Lean because the source requires positive integers. The reciprocal sum is an exact equality in the real numbers, and the cast of a finite rational reciprocal sum to the reals preserves and reflects equality to one.",
+    "nonvacuity": "The denominators two, three, and six give an admissible three-term decomposition. The reciprocals sum to one and the adjacent differences are one and three.",
+    "preparer": "site-publication-1f496adebfaa1c80ad43a9673e33a47eff3c2bcb",
+    "reviewer": "site-review-Pbx_UhPDiuJxpBtCw5gYOzOyRCdUtJRycX_q016g8qE",
+    "source_sha256": "64c4d3c51211aa6981326025a72522eeb6b888a681785123b2c7cb35639af0fb",
+    "target_digest": "71ad1cd90e2e2cf806db0c35868fbf51f27ed68a1f0eea45c6dc9b1657d7707c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Section 4, Unit Fractions, printed pp. 32–33. The gap question is in the last paragraph on p. 33. The family of decompositions is defined at the top of p. 32.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Graham posed the question and exhibited a decomposition with maximum gap three. Their text credits Theisinger, Kürschák and Erdős for the consecutive-denominator case. Pr_Huang gives a formal finite exclusion bound.\n埃尔德什与格雷厄姆提出此问，并给出最大间隔为三的分解。原书将连续分母的结果归于 Theisinger、Kürschák 与 Erdős。Pr_Huang 给出了有限范围的形式化排除结果。",
+    "revision": "1f496adebfaa1c80ad43a9673e33a47eff3c2bcb",
+    "sha256": "64c4d3c51211aa6981326025a72522eeb6b888a681785123b2c7cb35639af0fb"
+  },
+  "source_digest": "64c4d3c51211aa6981326025a72522eeb6b888a681785123b2c7cb35639af0fb",
+  "sources": {
+    "README.md": {
+      "sha256": "64c4d3c51211aa6981326025a72522eeb6b888a681785123b2c7cb35639af0fb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (m : ℕ) (n : Fin (m + 2) → ℕ),\n  StrictMono n →\n  1 < n 0 →\n  Finset.sum Finset.univ (fun i => (1 : ℝ) / (n i : ℝ)) = 1 →\n  ∃ i : Fin (m + 1), 3 ≤ n i.succ - n i.castSucc\n\n)\n",
+    "state": "preparing",
+    "target_digest": "71ad1cd90e2e2cf806db0c35868fbf51f27ed68a1f0eea45c6dc9b1657d7707c"
+  },
+  "target_id": "proposition"
+}
