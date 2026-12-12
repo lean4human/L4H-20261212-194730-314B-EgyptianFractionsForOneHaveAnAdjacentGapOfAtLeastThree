@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-194730-314B-EgyptianFractionsForOneHaveAnAdjacentGapOfAtLeastThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Write one as a sum of distinct unit fractions with the denominators in increasing order.\n\n$$1=\\sum_{i=1}^{k}\\frac{1}{n_i}.$$\n\nMust there be an index $1\\le i<k$ with $n_{i+1}-n_i\\ge 3$?",
+          "title": "Erdős and Graham’s question on adjacent denominator gaps in Egyptian fractions for one",
+          "value": "This question concerns a sharp local spacing obstruction for Egyptian fraction representations of one. A positive answer establishes the bound for every length. One finite sequence with all gaps at most two gives a negative answer."
+        },
+        "zh": {
+          "statement": "将一写成互不相同的单位分数之和，并将分母按递增顺序排列。\n\n$$1=\\sum_{i=1}^{k}\\frac{1}{n_i}.$$\n\n是否总有一个下标 $1\\le i<k$ 使得 $n_{i+1}-n_i\\ge 3$？",
+          "title": "埃尔德什与格雷厄姆关于一的埃及分数分解中相邻分母间隔的问题",
+          "value": "此问考察一的埃及分数分解中相邻分母的最佳间隔下界。肯定答案须覆盖任意项数。给出一组所有相邻间隔均不超过二的有限分解即可否定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 4, Unit Fractions, printed pp. 32–33. The gap question is in the last paragraph on p. 33. The family of decompositions is defined at the top of p. 32.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Graham posed the question and exhibited a decomposition with maximum gap three. Their text credits Theisinger, Kürschák and Erdős for the consecutive-denominator case. Pr_Huang gives a formal finite exclusion bound.\n埃尔德什与格雷厄姆提出此问，并给出最大间隔为三的分解。原书将连续分母的结果归于 Theisinger、Kürschák 与 Erdős。Pr_Huang 给出了有限范围的形式化排除结果。",
+        "revision": "dc5c41e1c2cf64e2e4b63b03af0026bb1165a180",
+        "sha256": "af7caf68d92d9ae2f52eb8ae9ba393a3eeab3ec7b7d87e8e651c59e64427a35e"
+      },
+      "state": "preparing",
+      "target_digest": "71ad1cd90e2e2cf806db0c35868fbf51f27ed68a1f0eea45c6dc9b1657d7707c"
+    }
+  }
 }
